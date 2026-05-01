@@ -23,13 +23,13 @@ app.use("/api/projects", require("./routes/projects"));
 app.use("/api/tasks", require("./routes/tasks"));
 app.use("/api/dashboard", require("./routes/dashboard"));
 
-// Health check (KEEP ABOVE *)
+// Health check
 app.get("/health", (req, res) => res.json({ status: "ok" }));
 
-// ✅ Static frontend serve
+// Static frontend serve
 app.use(express.static(path.join(__dirname, "../frontend/dist")));
 
-// ✅ React fallback route (ALWAYS LAST)
+// React fallback
 app.get("*", (req, res) => {
   res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
 });
@@ -40,6 +40,9 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: "Internal server error" });
 });
 
-// Start server
+// ✅ ONLY ONE LISTEN (IMPORTANT)
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+});
