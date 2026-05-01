@@ -35,19 +35,15 @@ export default function LoginPage() {
           <p className="mt-1 text-sm text-slate-500">Team Task Manager</p>
         </div>
 
-        <div className="card">
-          <h2 className="mb-1 text-xl font-semibold text-slate-900">Sign in</h2>
-          <p className="mb-5 text-sm text-slate-500">Use your account to continue.</p>
+        <div className="panel p-5">
+          <h2 className="text-xl font-semibold text-slate-900">Sign in</h2>
+          <p className="mt-1 text-sm text-slate-500">Use your account to continue.</p>
 
-          {error && (
-            <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-              {error}
-            </div>
-          )}
+          {error && <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">Email</label>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">Email</label>
               <input
                 type="email"
                 name="email"
@@ -60,7 +56,7 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">Password</label>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">Password</label>
               <input
                 type="password"
                 name="password"
@@ -79,7 +75,7 @@ export default function LoginPage() {
 
           <p className="mt-4 text-center text-sm text-slate-500">
             No account?{' '}
-            <Link to="/signup" className="font-medium text-blue-600 hover:text-blue-700">
+            <Link to="/signup" className="font-semibold text-blue-700 hover:text-blue-800">
               Create one
             </Link>
           </p>

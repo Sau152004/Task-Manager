@@ -42,26 +42,22 @@ export default function SignupPage() {
           <p className="mt-1 text-sm text-slate-500">Create your account</p>
         </div>
 
-        <div className="card">
-          {error && (
-            <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-              {error}
-            </div>
-          )}
+        <div className="panel p-5">
+          {error && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">Name</label>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">Name</label>
               <input name="name" value={form.name} onChange={handleChange} className="input-field" />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">Email</label>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">Email</label>
               <input type="email" name="email" value={form.email} onChange={handleChange} className="input-field" />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">Password</label>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">Password</label>
               <input
                 type="password"
                 name="password"
@@ -73,7 +69,7 @@ export default function SignupPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">Role</label>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">Role</label>
               <select name="role" value={form.role} onChange={handleChange} className="input-field">
                 <option value="member">Member</option>
                 <option value="admin">Admin</option>
@@ -82,7 +78,7 @@ export default function SignupPage() {
 
             {form.role === 'admin' && (
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">Admin Signup Code</label>
+                <label className="mb-2 block text-sm font-semibold text-slate-700">Admin signup code</label>
                 <input
                   type="password"
                   name="adminSignupCode"
@@ -101,7 +97,7 @@ export default function SignupPage() {
 
           <p className="mt-4 text-center text-sm text-slate-500">
             Already have an account?{' '}
-            <Link to="/login" className="font-medium text-blue-600 hover:text-blue-700">
+            <Link to="/login" className="font-semibold text-blue-700 hover:text-blue-800">
               Sign in
             </Link>
           </p>
