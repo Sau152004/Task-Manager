@@ -23,15 +23,16 @@ app.use("/api/projects", require("./routes/projects"));
 app.use("/api/tasks", require("./routes/tasks"));
 app.use("/api/dashboard", require("./routes/dashboard"));
 
-// ✅ Serve frontend (IMPORTANT - always AFTER routes)
-app.use(express.static(path.join(__dirname, "frontend/dist")));
-
-app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "frontend/dist/index.html"));
-});
-
-// Health check
+// Health check (KEEP ABOVE *)
 app.get("/health", (req, res) => res.json({ status: "ok" }));
+
+// ✅ Static frontend serve
+app.use(express.static(path.join(__dirname, "../frontend/dist")));
+
+// ✅ React fallback route (ALWAYS LAST)
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
+});
 
 // Error handler
 app.use((err, req, res, next) => {
